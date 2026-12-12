@@ -1,0 +1,40 @@
+name: Delta India daily volume
+
+on:
+  schedule:
+    - cron: '45 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: delta-india-volume
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collect Delta Exchange volume
+        run: python delta_volume.py
+
+      - name: Persist daily CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/delta_india.csv
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Delta India daily volume"
+            git push
+          fi
