@@ -1,0 +1,7 @@
+date_ist,exchange,futures_usd,options_usd,total_usd,futures_share,options_share,time_ist,window,conversion_method,options_basis,coverage_status,coverage_ratio,rows_used,rows_expected,comparison_status
+2026-12-12,Delta India,2500153391.28,4744287370.95,7244440762.23,0.34511337,0.65488663,19:46:43,rolling_24h,exchange_reported_usd,unverified,complete,1.00000000,1,1,verify_options_basis
+2026-12-12,Deribit,,,,,,,rolling_24h,snapshot_index_estimate,underlying_notional_estimate,missing,,0,0,incomplete
+2026-12-12,BitDelta India,,,,,,,rolling_24h,internal_usd,unverified,missing,,0,0,incomplete
+2026-12-13,Delta India,1563384506.51,4130853399.06,5694237905.57,0.27455553,0.72544447,01:26:36,rolling_24h,exchange_reported_usd,unverified,complete,1.00000000,1,1,verify_options_basis
+2026-12-13,Deribit,1256136562.92,612321022.93,1868457585.85,0.67228530,0.32771470,13:21:05,rolling_24h,snapshot_index_estimate,underlying_notional_estimate,complete,1.00000000,5,5,estimated
+2026-12-13,BitDelta India,,,,,,,rolling_24h,internal_usd,unverified,missing,,0,0,incomplete
